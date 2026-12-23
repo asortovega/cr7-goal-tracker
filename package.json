@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/*.test.js",
-    "add-goal": "node scripts/add-goal.js"
+    "add-goal": "node scripts/add-goal.js",
+    "build:pages": "node scripts/build-pages.js"
   },
   "engines": {
     "node": ">=18"

@@ -20,41 +20,18 @@ A complete replacement for the original Node.js + HTML/CSS/JS tracker, using **n
 | 990, 991 | Dec 16 | Al Fayha | Saudi Pro League | 4–2 |
 | 992 | Dec 23 | Al Ahli | Saudi Super Cup | 3–1 |
 
-## Replace your existing VS Code project (do not create another GitHub repo)
+## GitHub Pages and Render
 
-1. **Back up** your current `cr7-goal-tracker` directory (e.g. copy to Desktop `cr7-backup`).
-2. Extract the ZIP and open its **`cr7-goal-tracker`** folder.
-3. Copy these items **into your existing project** (same folders):
-   - `server.js`
-   - `package.json`
-   - `public/index.html`, `public/app.js`, `public/styles.css`
-   - `public/videos/` (with placeholder text)
-   - `content/goal-log.json` (new folder)
-   - `scripts/add-goal.js` (new folder)
-   - `tests/goal-events.test.js`
-   - `README.md` (optional)
-4. You can **leave your private `.env` alone**, and copy the new `.env.example` if desired. The new server ignores `API_FOOTBALL_KEY`, so it won't try the paid API. Keep `.env` out of Git. The new ZIP includes a safe `.gitignore`.
-5. VS Code Terminal: `npm test` then `npm start`.
-6. Open `http://localhost:3000` and confirm **992 goals, 8 to go**.
-7. In the existing project, publish changes to the existing GitHub/Render service:
-   ```bash
-   git add server.js package.json public content scripts tests README.md .gitignore
-   git commit -m "Switch CR7 tracker to manual ledger with 992 goals and video slot"
-   git push origin main
-   ```
-8. In Render → Deploys, confirm the newest deployment succeeds. Refresh your public site.
+The repository root redirects to docs when Pages publishes main from / (root).
+To serve the tracker directly, choose Settings → Pages → Deploy from a branch → main → /docs and Save.
+The project URL is https://asortovega.github.io/cr7-goal-tracker/.
+Pages serves the committed docs directory directly. It needs no Node server or Render connection.
+To preview locally, run `python3 -m http.server 8080 --directory docs` and open http://localhost:8080/.
 
-**Note:** The ZIP is a complete project, but don't run `git init` in the extracted copy if you intend to update your existing GitHub repository. Instead copy its files into your current VS Code/Git folder so the existing `.git` is preserved.
-
-## Add your video for goal #992
-
-The video you mentioned has **not been uploaded to this chat**, so **no actual video is included** in the ZIP.
-
-- Copy a video file you have permission to share to `public/videos/ronaldo-992.mp4` (lowercase name, exactly).
-- Use **MP4 encoded as H.264** for broad iPhone/browser support. If your phone recording is `.mov`, convert it to H.264 MP4 first using software such as HandBrake.
-- In your local browser, refresh. The "Latest Goal" card will replace the placeholder with a playable video when the file exists.
-- `git add public/videos/ronaldo-992.mp4 && git commit -m "Add Ronaldo goal 992 highlight" && git push origin main`.
-- Large files: GitHub blocks individual files over 100 MB; use a shorter/compressed clip. Do not publish copyrighted television broadcast footage without permission simply because you recorded it.
+Render still uses `npm start` and the original public directory. Edit the ledger and public files,
+then run `npm run build:pages` locally with Node 18+ to regenerate the Pages files.
+Keep the bundled portrait and fonts in docs. The build copies MP4 and WebM files from public/videos.
+If retiring a video, remove it from both directories. Use H.264 MP4 with AAC audio for mobile playback.
 
 ## Updating after the next goal
 
@@ -67,8 +44,9 @@ npm run add-goal
 Answer the prompts (match date, opponent, goal type, reliable source, etc.), type `YES` to confirm, and run:
 
 ```bash
+npm run build:pages
 npm test
-git add content/goal-log.json public/videos
+git add content/goal-log.json public/videos docs
 # Only include videos if you actually have one to add
 git commit -m "Record Ronaldo career goal 993"
 git push origin main
@@ -80,7 +58,7 @@ Alternatively edit `content/goal-log.json` and add a goal to the end of the `goa
 
 - `GET /api/health` returns `{ "ok": true, "mode": "manual", "automaticUpdates": false }`.
 - `GET /api/overview` is generated from `content/goal-log.json`; no external API requests.
-- Home page's **Check Updates** button retrieves the latest **published** data from Render; it cannot discover new goals.
+- Home page's **Refresh** button reads the published overview from Render or the local Pages JSON; it cannot discover new goals.
 - Existing web visitors automatically get the updated version after Render deploys your GitHub changes and they reload the page.
 - No login/admin panel or automatic scoreboard: this is intentionally simple and secure.
 

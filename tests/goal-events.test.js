@@ -41,3 +41,14 @@ test('adding the same goal twice is rejected by readLedger',()=>{
   const original=fs.readFileSync(path.join(__dirname,'../content/goal-log.json'),'utf8');
   assert.ok(JSON.parse(original).goals.length>0);
 });
+
+test('Pages matches Render and uses project-relative assets',()=>{
+  const docs=path.join(__dirname,'../docs');
+  const read=file=>fs.readFileSync(path.join(docs,file),'utf8');
+  assert.deepEqual(JSON.parse(read('overview.json')),JSON.parse(JSON.stringify(d)),
+    'Rebuild docs with npm run build:pages');
+  assert.doesNotMatch(read('app.js'),/\/api\//);
+  assert.doesNotMatch(read('index.html'),/(?:src|href)="\//);
+  assert.equal(read('styles.css'),fs.readFileSync(path.join(__dirname,'../public/styles.css'),'utf8'));
+  assert.ok(fs.existsSync(path.join(docs,'videos/ronaldo-992.mp4')));
+});

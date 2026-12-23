@@ -35,7 +35,7 @@ async function run(){
     if(confirmation!=='YES'){console.log('Canceled.');return;}
     db.goals.push(entry);db.updatedThrough=date;
     fs.writeFileSync(dataFile,JSON.stringify(db,null,2)+'\n');
-    console.log(`Saved #${next}. Run npm test, then commit and push content/goal-log.json to GitHub.`);
+    console.log(`Saved #${next}. Run npm run build:pages and npm test, then commit and push content/goal-log.json, public/videos and docs to GitHub.`);
     if(video && !fs.existsSync(path.join(__dirname,'..','public','videos',video)))console.log('Reminder: The video file is not present. Copy it into public/videos/ before pushing.');
   }finally{rl.close();}
 }

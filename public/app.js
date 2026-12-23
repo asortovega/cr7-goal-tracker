@@ -46,9 +46,11 @@ async function renderHighlight(g){
   video.hidden=true;placeholder.hidden=false;video.removeAttribute('src');
   // Only show playback when a real file exists; avoids broken empty video controls.
   if(!g.video||!/^\/videos\/[a-zA-Z0-9._-]+\.(mp4|webm)$/.test(g.video))return;
-  const response=await fetch(g.video,{method:'HEAD',cache:'no-cache'}).catch(()=>null);
+  const videoPath='.'+g.video;
+  const response=await fetch(videoPath,{method:'HEAD',cache:'no-cache'}).catch(()=>null);
   if(!response?.ok)return;
-  video.src=g.video;video.hidden=false;placeholder.hidden=true;
+  video.onerror=()=>{video.hidden=true;placeholder.hidden=false;};
+  video.src=videoPath;video.hidden=false;placeholder.hidden=true;
 }
 async function update(force=false){
   if(app.refreshing)return;app.refreshing=true;$('refreshBtn').disabled=true;
