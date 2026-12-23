@@ -24,8 +24,9 @@ A complete replacement for the original Node.js + HTML/CSS/JS tracker, using **n
 
 GitHub Actions builds and tests the site on every push to main. Only a successful
 build can deploy to https://asortovega.github.io/cr7-goal-tracker/.
-The Pages source is **GitHub Actions**. The workflow publishes the root redirect
-and the freshly generated docs directory. The checked-in docs snapshot is not
+The Pages source is **GitHub Actions**. The workflow uploads the contents of
+`docs/` directly. The generated `index.html` serves the tracker at the project root.
+Only the former `/docs/` URL redirects to the tracker. The checked-in docs snapshot is not
 updated by the workflow. Keep the bundled fonts and portrait there.
 Render continues to use `npm start` and public/.
 

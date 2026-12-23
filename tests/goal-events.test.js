@@ -66,3 +66,11 @@ test('Pages includes the portrait, fonts and any selected highlight',()=>{
       fs.readFileSync(path.join(__dirname,'../public',video))));
   }
 });
+
+test('Pages entry point renders the tracker directly',()=>{
+  const html=fs.readFileSync(path.join(__dirname,'../docs/index.html'),'utf8');
+  assert.match(html,/id="careerGoals"/);
+  assert.match(html,/id="latestGoalVideo"/);
+  assert.match(html,/src="\.\/app\.js"/);
+  assert.doesNotMatch(html,/location\.replace|http-equiv="refresh"/i);
+});
