@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {server,acceptedGoals,normalizedName,selectTeam,SNAPSHOT}=require('../server');
+const {server,acceptedGoals,normalizedName,selectTeam,teamsFromEnv,SNAPSHOT}=require('../server');
 
 function sampleFixture(events){
   return {
@@ -20,6 +20,14 @@ test('baseline is dated and excludes pre-cutoff goals',()=>{
 test('normalize team names',()=>{
   assert.equal(normalizedName('Al-Nassr'),'alnassr');
   assert.equal(selectTeam([{team:{id:22,name:'Al-Nassr',country:'Saudi Arabia'}}],'club').team.id,22);
+});
+
+test('verified API-Football team IDs override ambiguous team searches',()=>{
+  const teams = teamsFromEnv({AL_NASSR_TEAM_ID:'123', PORTUGAL_TEAM_ID:'456'});
+  assert.deepEqual([teams.club.id,teams.national.id],[123,456]);
+  assert.equal(teamsFromEnv({}),null);
+  assert.throws(()=>teamsFromEnv({AL_NASSR_TEAM_ID:'123'}),/BOTH/);
+  assert.throws(()=>teamsFromEnv({AL_NASSR_TEAM_ID:'abc',PORTUGAL_TEAM_ID:'456'}),/BOTH/);
 });
 
 test('goal event picks Ronaldo and excludes missed penalty, own goal and other scorers',()=>{

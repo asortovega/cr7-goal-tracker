@@ -50,15 +50,30 @@ const API_KEY = (process.env.API_FOOTBALL_KEY || '').trim();
 const PLAYER_ID = Number(process.env.RONALDO_PLAYER_ID || 874);
 const PORT = Number(process.env.PORT || 3000);
 const MAX_DAILY_CALLS = Math.max(5, Number(process.env.MAX_DAILY_CALLS || 90));
+// Set both IDs in Render Environment to bypass ambiguous team-name searches.
+function teamsFromEnv(env = process.env) {
+  if (!env.AL_NASSR_TEAM_ID && !env.PORTUGAL_TEAM_ID) return null;
+  const clubId = Number(env.AL_NASSR_TEAM_ID);
+  const nationalId = Number(env.PORTUGAL_TEAM_ID);
+  if (!Number.isSafeInteger(clubId) || clubId <= 0 ||
+      !Number.isSafeInteger(nationalId) || nationalId <= 0) {
+    throw Error('Set BOTH AL_NASSR_TEAM_ID and PORTUGAL_TEAM_ID to valid positive IDs from API-Football.');
+  }
+  return {
+    club: {id: clubId, name:'Al Nassr', logo:null},
+    national: {id: nationalId, name:'Portugal', logo:null}
+  };
+}
+const configuredTeams = teamsFromEnv();
 const BASE_URL='https://v3.football.api-sports.io';
 const LIVE_STATUSES=new Set(['1H','HT','2H','ET','BT','P','SUSP','INT','LIVE']);
 const FINISHED=new Set(['FT','AET','PEN']);
 const SKIPPED=new Set(['PST','CANC','ABD','AWD','WO','TBD']);
 const saved=loadState();
 const state={
-  teams:saved.teams||null,
+  teams:configuredTeams || saved.teams || null,
   fixtures:saved.fixtures||{},
-  teamsUpdatedAt:saved.teamsUpdatedAt||0,
+  teamsUpdatedAt:configuredTeams ? Date.now() : (saved.teamsUpdatedAt||0),
   fixturesUpdatedAt:saved.fixturesUpdatedAt||0,
   lastSuccess:saved.lastSuccess||null,
   rateDay:saved.rateDay||'',
@@ -123,12 +138,23 @@ function selectTeam(rows,type){
     || choices.find(x=>normalizedName(x.team.name)==='portugal');
 }
 async function discoverTeams(){
+  if (configuredTeams) {
+    state.teams = configuredTeams;
+    state.teamsUpdatedAt = Date.now();
+    saveState();
+    return;
+  }
   const [clubList,portugalList]=await Promise.all([
     api('/teams',{search:'Al Nassr'}),api('/teams',{search:'Portugal'})
   ]);
   const club=selectTeam(clubList,'club');
   const portugal=selectTeam(portugalList,'national');
-  if(!club||!portugal) throw Error('Unable to identify Al Nassr and Portugal in API-Football. Set the team IDs in data/tracker.json or check your subscription.');
+  if(!club||!portugal) {
+    const preview = rows => rows.slice(0,8).map(x => ({id:x.team?.id,name:x.team?.name,country:x.team?.country,national:x.team?.national}));
+    throw Error('Team lookup failed. Club matches: '+JSON.stringify(preview(clubList))+
+      '; Portugal matches: '+JSON.stringify(preview(portugalList))+
+      '. Find official team IDs in the API-Football dashboard and set AL_NASSR_TEAM_ID and PORTUGAL_TEAM_ID in Render.');
+  }
   state.teams={club:{id:club.team.id,name:club.team.name,logo:club.team.logo},
     national:{id:portugal.team.id,name:portugal.team.name,logo:portugal.team.logo}};
   state.teamsUpdatedAt=Date.now();saveState();
@@ -365,4 +391,4 @@ if(require.main===module){
     console.log(API_KEY?'Live API enabled (requests subject to subscription/coverage).':'Demo mode — add your API_FOOTBALL_KEY to .env');
   });
 }
-module.exports={server,acceptedGoals,normalizedName,selectTeam,SNAPSHOT};
+module.exports={server,acceptedGoals,normalizedName,selectTeam,teamsFromEnv,SNAPSHOT};
