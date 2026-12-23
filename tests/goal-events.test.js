@@ -19,7 +19,7 @@ test('baseline is dated and excludes pre-cutoff goals',()=>{
 
 test('normalize team names',()=>{
   assert.equal(normalizedName('Al-Nassr'),'alnassr');
-  assert.equal(selectTeam([{team:{id:22,name:'Al-Nassr'}}],'club').team.id,22);
+  assert.equal(selectTeam([{team:{id:22,name:'Al-Nassr',country:'Saudi Arabia'}}],'club').team.id,22);
 });
 
 test('goal event picks Ronaldo and excludes missed penalty, own goal and other scorers',()=>{

@@ -113,7 +113,12 @@ async function api(endpoint,params={}){
 function normalizedName(v){return String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
 function selectTeam(rows,type){
   const choices=rows.filter(x=>x.team?.id);
-  if(type==='club') return choices.find(x=>normalizedName(x.team.name)==='alnassr') || choices.find(x=>normalizedName(x.team.name).includes('alnassr'));
+  if (type === 'club') {
+    return choices.find(x =>
+      normalizedName(x.team.name) === 'alnassr' &&
+      /saudi/i.test(String(x.team.country || ''))
+    );
+  }
   return choices.find(x=>normalizedName(x.team.name)==='portugal'&&x.team.national===true)
     || choices.find(x=>normalizedName(x.team.name)==='portugal');
 }
@@ -141,7 +146,7 @@ async function syncFixtures(){
   const from=SNAPSHOT.start;
   const ids=[state.teams.club.id,state.teams.national.id];
   for(const team of ids){
-    const rows=await api('/fixtures',{team,from,to:end});
+    const rows=await api('/fixtures',{team,season:2026,from,to:end});
     for(const fixture of rows)upsertFixture(fixture);
   }
   state.fixturesUpdatedAt=Date.now();saveState();
