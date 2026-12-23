@@ -50,5 +50,19 @@ test('Pages matches Render and uses project-relative assets',()=>{
   assert.doesNotMatch(read('app.js'),/\/api\//);
   assert.doesNotMatch(read('index.html'),/(?:src|href)="\//);
   assert.equal(read('styles.css'),fs.readFileSync(path.join(__dirname,'../public/styles.css'),'utf8'));
-  assert.ok(fs.existsSync(path.join(docs,'videos/ronaldo-992.mp4')));
+});
+
+test('Pages includes the portrait, fonts and any selected highlight',()=>{
+  const docs=path.join(__dirname,'../docs');
+  const check=file=>assert.ok(fs.statSync(path.join(docs,file)).size>0,file);
+  check('player.png');
+  const css=fs.readFileSync(path.join(docs,'fonts/fonts.css'),'utf8');
+  for(const [,font] of css.matchAll(/url\(([^)]+)\)/g)) check('fonts/'+font);
+  const video=d.highlight?.video;
+  if(video){
+    assert.match(video,/^\/videos\/[a-zA-Z0-9._-]+\.(mp4|webm)$/);
+    check(video);
+    assert.ok(fs.readFileSync(path.join(docs,video)).equals(
+      fs.readFileSync(path.join(__dirname,'../public',video))));
+  }
 });

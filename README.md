@@ -22,37 +22,33 @@ A complete replacement for the original Node.js + HTML/CSS/JS tracker, using **n
 
 ## GitHub Pages and Render
 
-The repository root redirects to docs when Pages publishes main from / (root).
-To serve the tracker directly, choose Settings → Pages → Deploy from a branch → main → /docs and Save.
-The project URL is https://asortovega.github.io/cr7-goal-tracker/.
-Pages serves the committed docs directory directly. It needs no Node server or Render connection.
-To preview locally, run `python3 -m http.server 8080 --directory docs` and open http://localhost:8080/.
-
-Render still uses `npm start` and the original public directory. Edit the ledger and public files,
-then run `npm run build:pages` locally with Node 18+ to regenerate the Pages files.
-Keep the bundled portrait and fonts in docs. The build copies MP4 and WebM files from public/videos.
-If retiring a video, remove it from both directories. Use H.264 MP4 with AAC audio for mobile playback.
+GitHub Actions builds and tests the site on every push to main. Only a successful
+build can deploy to https://asortovega.github.io/cr7-goal-tracker/.
+The Pages source is **GitHub Actions**. The workflow publishes the root redirect
+and the freshly generated docs directory. The checked-in docs snapshot is not
+updated by the workflow. Keep the bundled fonts and portrait there.
+Render continues to use `npm start` and public/.
 
 ## Updating after the next goal
 
-In the VS Code terminal:
+1. Append a verified goal to `content/goal-log.json` and set `updatedThrough`.
+   You can also use `npm run add-goal`.
+2. For a highlight, copy the H.264 MP4 to `public/videos/ronaldo-993.mp4`
+   and set the entry's `"video": "/videos/ronaldo-993.mp4"`. Match the filename exactly.
+   Omit the video field if there is no clip.
+3. Commit and push to main. No local build or edits to docs are required.
 
 ```bash
-npm run add-goal
-```
-
-Answer the prompts (match date, opponent, goal type, reliable source, etc.), type `YES` to confirm, and run:
-
-```bash
-npm run build:pages
-npm test
-git add content/goal-log.json public/videos docs
-# Only include videos if you actually have one to add
+git add content/goal-log.json public/videos
 git commit -m "Record Ronaldo career goal 993"
 git push origin main
 ```
 
-Alternatively edit `content/goal-log.json` and add a goal to the end of the `goals` list (ascending date). The server calculates the career count from the number of entries. **Do not manually increase `baseline.goals` when you also add a goal entry** or you will double-count it. Do not add goals that were ruled out or credited to another player. For goals after 2026 or a new club season, the yearly/season counters need rollover review.
+Check **Actions → Build and deploy tracker** for errors. A failed build leaves
+the previous Pages deployment online. For optional local preview, run
+`npm run build:pages && npm test` then `python3 -m http.server 8080 --directory docs`.
+
+The server calculates the career count from the number of entries. **Do not manually increase `baseline.goals` when you also add a goal entry** or you will double-count it. Do not add goals that were ruled out or credited to another player. For goals after 2026 or a new club season, the yearly/season counters need rollover review.
 
 ## How the manual system works
 
