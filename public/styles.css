@@ -13,3 +13,24 @@
 @media(max-width:760px){.topbar{padding:0 18px;height:73px}.navigation{display:none}.header-actions{gap:10px}.connection-badge{font-size:9px;padding:8px 10px}.page-wrap{padding-left:20px;padding-right:20px}.hero{grid-template-columns:1fr;padding-top:42px;padding-bottom:34px;min-height:auto;overflow:hidden}.hero-copy{z-index:3}.hero h1{font-size:clamp(83px,16vw,120px)}.hero-description{max-width:520px}.hero-art{height:300px;margin-top:4px;transform:none}.halo-outer{width:300px;height:300px}.halo-inner{width:235px;height:235px}.player-photo{width:250px;height:250px}.big-seven{font-size:350px;left:35%;top:-55px}.player-nameplate{left:9%;bottom:20px}.player-nameplate strong{font-size:38px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;margin-bottom:64px}.stat-number{font-size:65px}.progress-section,.matches-section,.goal-section{padding-bottom:68px}.section-heading h2{font-size:40px}.milestone-panel{padding:35px 23px;gap:30px;flex-direction:column;text-align:center}.milestone-ring{height:205px;width:205px}.milestone-label{justify-content:center}.milestone-text p{margin:12px auto}.milestone-meta{justify-content:center}.goal-1000{font-size:100px}.matches-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.goal-log-toolbar{align-items:start;flex-direction:column}.goals-grid{grid-template-columns:1fr}.about-section{grid-template-columns:1fr;gap:18px}.about-left h2{font-size:62px}.footer-inner{flex-direction:column}.footer-right{text-align:left}.sync-note{max-width:160px;text-align:right;line-height:1.6}}
 @media(max-width:470px){.brand{font-size:21px}.brand-symbol{width:28px;height:33px;font-size:27px}.hero h1{font-size:82px}.eyebrow{font-size:8px;letter-spacing:.15em}.hero-inline{font-size:8px}.hero-buttons{gap:8px}.primary-btn,.secondary-btn{padding:14px 16px;font-size:10px;gap:13px}.stats{gap:8px}.stat-tile{padding:17px 12px}.stat-top{white-space:normal;font-size:8px;min-height:22px}.stat-number{font-size:55px}.stat-caption{font-size:8px;flex-wrap:wrap;white-space:normal}.matches-grid{grid-template-columns:1fr}.section-heading h2{font-size:35px}.section-counter{font-size:18px}.goal-card{grid-template-columns:57px 1fr auto;padding:16px 11px;gap:9px}.goal-mark{font-size:31px;padding-right:9px}.goal-details h3{font-size:15px}.goal-topline{font-size:8px}.goal-extra .minute{font-size:24px}.date{font-size:8px}.about-left h2{font-size:57px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-text{animation:none}*{transition:none!important}}
+
+/* Manual highlight section — extends the original CR7 styling */
+.highlight-section{padding-top:72px;padding-bottom:20px}
+.highlight-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);border:1px solid rgba(200,235,235,.16);border-radius:18px;overflow:hidden;background:#121a20}
+.highlight-video-box{position:relative;min-height:310px;background:linear-gradient(135deg,#12232a,#080b10)}
+.highlight-video-box video{display:block;width:100%;height:100%;min-height:310px;max-height:590px;object-fit:contain;background:#000}
+.highlight-video-box video[hidden],.video-placeholder[hidden]{display:none}
+.video-placeholder{height:100%;min-height:310px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:15px;padding:28px;color:#d7f4e7}
+.video-placeholder strong{font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:800;letter-spacing:1px}
+.video-placeholder span{color:#a9b6b7;font-size:13px;line-height:1.6}
+.video-placeholder code{color:#dcff32;word-break:break-all}
+.video-play-icon{font-size:35px;width:84px;height:84px;display:grid;place-items:center;border-radius:100%;border:2px solid #d5f522;color:#d5f522}
+.highlight-details{padding:clamp(25px,4vw,48px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
+.highlight-number{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(90px,10vw,165px);line-height:.85;letter-spacing:-.025em;color:#d5f522}
+.highlight-details h3{font-family:'Barlow Condensed',sans-serif;font-size:clamp(36px,4vw,55px);font-weight:800;text-transform:uppercase;line-height:.95}
+.highlight-details p{color:#cad6d7;line-height:1.6}
+.highlight-details .highlight-note{font-size:13px;color:#8e9da0}
+.source-link,.small-source{color:#d5f522;font-size:12px;font-weight:700;letter-spacing:.07em;text-decoration:none}
+.source-link:hover,.small-source:hover{text-decoration:underline}
+.small-source{display:inline-block;margin-left:6px}
+@media(max-width:850px){.highlight-grid{grid-template-columns:1fr}.highlight-section{padding-top:40px}.highlight-video-box video{min-height:220px}}

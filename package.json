@@ -1,11 +1,14 @@
 {
   "name": "cr7-goal-tracker",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Cristiano Ronaldo career milestone and live match-event tracker",
+  "description": "CR7 manually curated official senior goal tracker, no football API required",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "add-goal": "node scripts/add-goal.js"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

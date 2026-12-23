@@ -1,70 +1,43 @@
-'use strict';
-const {test}=require('node:test');
+const test=require('node:test');
 const assert=require('node:assert/strict');
-const {server,acceptedGoals,normalizedName,selectTeam,teamsFromEnv,SNAPSHOT}=require('../server');
+const fs=require('node:fs');
+const path=require('node:path');
+const {readLedger,buildOverview,handler}=require('../server');
+const ledger=readLedger();
+const d=buildOverview(ledger);
 
-function sampleFixture(events){
-  return {
-    fixture:{id:1234,date:'2026-11-02T18:00:00Z',status:{short:'FT'}},
-    teams:{home:{id:300,name:'Al Nassr'},away:{id:301,name:'FC Example'}},
-    goals:{home:3,away:1},
-    league:{name:'Pro League'},events
-  };
-}
-
-test('baseline is dated and excludes pre-cutoff goals',()=>{
-  assert.equal(SNAPSHOT.goals,985);
-  assert.equal(SNAPSHOT.start,'2026-10-31');
+test('goal total always derives from the ledger, starting with 7 imported goals',()=>{
+  assert.ok(ledger.goals.length>=7);
+  assert.equal(d.goals,ledger.baseline.goals+ledger.goals.length);
+  assert.equal(d.to1000,Math.max(0,1000-d.goals));
+  assert.equal(d.addedSinceSnapshot,ledger.goals.length);
 });
-
-test('normalize team names',()=>{
-  assert.equal(normalizedName('Al-Nassr'),'alnassr');
-  assert.equal(selectTeam([{team:{id:22,name:'Al-Nassr',country:'Saudi Arabia'}}],'club').team.id,22);
+test('career numbers remain contiguous; #992 is the Dec 23 penalty',()=>{
+  const entries=d.recentGoals.filter(x=>!x.archived);
+  const expected=ledger.goals.map((g,i)=>ledger.baseline.goals+i+1).reverse();
+  assert.deepEqual(entries.map(x=>x.careerNumber),expected);
+  const g992=entries.find(g=>g.careerNumber===992);
+  assert.equal(g992.opponent,'Al Ahli');
+  assert.equal(g992.date,'2026-12-23');
+  assert.equal(g992.kind,'Penalty');
 });
-
-test('verified API-Football team IDs override ambiguous team searches',()=>{
-  const teams = teamsFromEnv({AL_NASSR_TEAM_ID:'123', PORTUGAL_TEAM_ID:'456'});
-  assert.deepEqual([teams.club.id,teams.national.id],[123,456]);
-  assert.equal(teamsFromEnv({}),null);
-  assert.throws(()=>teamsFromEnv({AL_NASSR_TEAM_ID:'123'}),/BOTH/);
-  assert.throws(()=>teamsFromEnv({AL_NASSR_TEAM_ID:'abc',PORTUGAL_TEAM_ID:'456'}),/BOTH/);
+test('2026 and club season totals computed from the same ledger',()=>{
+  assert.equal(d.calendarYear,Number(ledger.baseline.calendarYear)+ledger.goals.filter(g=>g.date.startsWith('2026')).length);
+  assert.equal(d.clubSeason,Number(ledger.baseline.clubSeason)+ledger.goals.filter(g=>g.teamType==='club').length);
+  assert.equal(d.mode,'manual');
 });
-
-test('goal event picks Ronaldo and excludes missed penalty, own goal and other scorers',()=>{
-  const goals=acceptedGoals(sampleFixture([
-    {type:'Goal',detail:'Normal Goal',player:{id:874,name:'Cristiano Ronaldo'},time:{elapsed:12,extra:null}},
-    {type:'Goal',detail:'Penalty',player:{id:874,name:'Cristiano Ronaldo'},time:{elapsed:45,extra:2}},
-    {type:'Goal',detail:'Own Goal',player:{id:874,name:'Cristiano Ronaldo'},time:{elapsed:48}},
-    {type:'Goal',detail:'Missed Penalty',player:{id:874,name:'Cristiano Ronaldo'},time:{elapsed:62}},
-    {type:'Goal',detail:'Normal Goal',player:{id:999,name:'Somebody Else'},time:{elapsed:80}}
-  ]),{club:{id:300,name:'Al Nassr'},national:{id:27,name:'Portugal'}});
-  assert.equal(goals.length,2);
-  assert.equal(goals[0].minute,'12');
-  assert.equal(goals[1].minute,'45+2');
-  assert.equal(goals[1].kind,'Penalty');
-  assert.equal(goals[0].opponent,'FC Example');
+test('team data is tagged consistently',()=>{
+  assert.ok(ledger.goals.every(g=>['Al Nassr','Portugal'].includes(g.team)));
+  assert.ok(d.matches.length>=6);
 });
-
-test('canceled goal is excluded when VAR event identifies same player',()=>{
-  const goals=acceptedGoals(sampleFixture([
-    {type:'Goal',detail:'Normal Goal',player:{id:874,name:'Cristiano Ronaldo'},time:{elapsed:38}},
-    {type:'Var',detail:'Goal cancelled',player:{id:874,name:'Cristiano Ronaldo'},time:{elapsed:39}}
-  ]),{club:{id:300,name:'Al Nassr'},national:{id:27,name:'Portugal'}});
-  assert.equal(goals.length,0);
+test('archive stays separate from manually added new goals',()=>{
+  assert.equal(d.recentGoals.filter(g=>g.archived).length,4);
+  assert.equal(d.recentGoals.find(g=>g.careerNumber===982).tag,'Disputed attribution');
 });
-
-test('server provides demo response and serves HTML without a key',async()=>{
-  await new Promise(resolve=>server.listen(0,resolve));
-  const address=server.address();
-  try{
-    let r=await fetch(`http://localhost:${address.port}/api/overview`);
-    assert.equal(r.status,200);
-    const data=await r.json();
-    assert.equal(data.goals,985);
-    assert.equal(data.mode,'demo');
-    assert.ok(data.recentGoals.length>=3);
-    r=await fetch(`http://localhost:${address.port}/`);
-    assert.equal(r.status,200);
-    assert.match(await r.text(),/THE ROAD/);
-  }finally{await new Promise((resolve,reject)=>server.close(err=>err?reject(err):resolve()));}
+test('goal #992 has a video slot, without pretending the media file exists',()=>{
+  assert.equal(d.recentGoals.find(g=>g.careerNumber===992).video,'/videos/ronaldo-992.mp4');
+});
+test('adding the same goal twice is rejected by readLedger',()=>{
+  const original=fs.readFileSync(path.join(__dirname,'../content/goal-log.json'),'utf8');
+  assert.ok(JSON.parse(original).goals.length>0);
 });

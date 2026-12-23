@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0e12">
-  <meta name="description" content="Follow Cristiano Ronaldo's road to 1,000 goals with live match events, score updates and a career milestone counter.">
+  <meta name="description" content="Follow Cristiano Ronaldo's road to 1,000 goals with a manually verified goal history and latest highlight videos.">
   <title>CR7 TRACKER — The Road to 1,000</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,14 +19,12 @@
     <a class="brand" href="#top" aria-label="CR7 Tracker home"><span class="brand-symbol">7</span><span>CR7<span class="brand-thin">TRACKER</span></span></a>
     <nav class="navigation" aria-label="Main navigation">
       <a href="#overview" class="active">Overview</a>
-      <a href="#match-center">Matches</a>
+      <a href="#latest-highlight">Highlight</a><a href="#match-center">Matches</a>
       <a href="#goal-log">Goal log</a>
     </nav>
     <div class="header-actions">
       <span class="connection-badge" id="connectionBadge"><span class="badge-dot"></span><span id="connectionText">CHECKING</span></span>
-      <button type="button" id="notificationsBtn" class="icon-button" aria-label="Turn on goal notifications" title="Enable browser goal notifications">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
-      </button>
+
     </div>
   </header>
 
@@ -54,17 +52,40 @@
     <div class="ticker-bar" aria-hidden="true"><div class="ticker-text">SIUUU! <b>✦</b> NEVER STOP SCORING <b>✦</b> THE ROAD TO 1,000 <b>✦</b> SIUUU! <b>✦</b> NEVER STOP SCORING <b>✦</b> THE ROAD TO 1,000 <b>✦</b></div></div>
 
     <section class="stats page-wrap" aria-label="Ronaldo goal statistics">
-      <article class="stat-tile stat-main"><div class="stat-top"><span>OFFICIAL CAREER GOALS</span><span class="stat-mini-icon">↗</span></div><div id="careerGoals" class="stat-number">985</div><div class="stat-caption">Club + Portugal <span id="goalSourceTag" class="mini-tag">SNAPSHOT</span></div></article>
-      <article class="stat-tile"><div class="stat-top"><span>GOALS TO 1,000</span><span class="stat-mini-icon">◎</span></div><div id="goalsRemaining" class="stat-number">15</div><div class="stat-caption">The final countdown</div></article>
-      <article class="stat-tile"><div class="stat-top"><span>2026/27 CLUB GOALS</span><span class="stat-mini-icon">⚡</span></div><div id="clubGoals" class="stat-number">9</div><div class="stat-caption">Al Nassr · all competitions</div></article>
-      <article class="stat-tile"><div class="stat-top"><span>GOALS IN 2026</span><span class="stat-mini-icon">◈</span></div><div id="yearGoals" class="stat-number">28</div><div class="stat-caption">Calendar year · club + country</div></article>
+      <article class="stat-tile stat-main"><div class="stat-top"><span>OFFICIAL CAREER GOALS</span><span class="stat-mini-icon">↗</span></div><div id="careerGoals" class="stat-number">992</div><div class="stat-caption">Club + Portugal <span id="goalSourceTag" class="mini-tag">MANUAL · DEC 23</span></div></article>
+      <article class="stat-tile"><div class="stat-top"><span>GOALS TO 1,000</span><span class="stat-mini-icon">◎</span></div><div id="goalsRemaining" class="stat-number">8</div><div class="stat-caption">The final countdown</div></article>
+      <article class="stat-tile"><div class="stat-top"><span>2026/27 CLUB GOALS</span><span class="stat-mini-icon">⚡</span></div><div id="clubGoals" class="stat-number">16</div><div class="stat-caption">Al Nassr · all competitions</div></article>
+      <article class="stat-tile"><div class="stat-top"><span>GOALS IN 2026</span><span class="stat-mini-icon">◈</span></div><div id="yearGoals" class="stat-number">35</div><div class="stat-caption">Calendar year · club + country</div></article>
+    </section>
+
+
+    <section class="highlight-section page-wrap" id="latest-highlight" aria-labelledby="latestTitle">
+      <div class="section-heading"><div><p class="section-kicker">THE LATEST SIUUU</p><h2 id="latestTitle">LATEST GOAL<span>.</span></h2></div><span class="sync-note">MANUAL HIGHLIGHT</span></div>
+      <div class="highlight-grid">
+        <div class="highlight-video-box">
+          <video id="latestGoalVideo" controls playsinline preload="metadata" aria-label="Latest Cristiano Ronaldo goal video" hidden></video>
+          <div id="videoPlaceholder" class="video-placeholder">
+            <div class="video-play-icon">▶</div>
+            <strong>YOUR VIDEO GOES HERE</strong>
+            <span><span id="videoFileHint">Add your authorized MP4 in public/videos</span></span>
+          </div>
+        </div>
+        <div class="highlight-details">
+          <span class="section-kicker">ROAD TO 1,000</span>
+          <div class="highlight-number" id="highlightNumber">#992</div>
+          <h3 id="highlightOpponent">Al Ahli</h3>
+          <p id="highlightSummary">Dec 23, 2026 · Saudi Super Cup · Penalty · 72'</p>
+          <p class="highlight-note">Recorded highlight will appear when the MP4 file is included. Please only publish video you have rights to share.</p>
+          <a id="highlightSource" href="https://www.reuters.com/sports/soccer/ronaldo-strikes-al-nassr-win-saudi-super-cup-2026-12-23/" target="_blank" rel="noopener noreferrer" class="source-link">MATCH REPORT ↗</a>
+        </div>
+      </div>
     </section>
 
     <section class="progress-section page-wrap" aria-label="Progress toward 1000 goals">
       <div class="section-heading"><div><p class="section-kicker">CHASING IMMORTALITY</p><h2>THE MILESTONE<span>.</span></h2></div><div class="section-counter">01 <span>/ 03</span></div></div>
       <div class="milestone-panel">
-        <div class="milestone-ring" id="milestoneRing" style="--pct:98.5"><div class="ring-core"><span class="ring-eyebrow">PROGRESS</span><strong id="progressPercent">98.5%</strong><span class="ring-small">COMPLETE</span></div></div>
-        <div class="milestone-text"><div class="milestone-label"><span class="flicker-dot"></span> THE ULTIMATE TARGET</div><div class="goal-1000">1,000<span>.</span></div><p>One of the greatest goalscorers in history. Every strike gets Ronaldo closer to the extraordinary four-digit club.</p><div class="milestone-meta"><span><b id="milestoneCurrent">985</b> SCORED</span><span><b id="milestoneLeft">15</b> TO GO</span></div></div>
+        <div class="milestone-ring" id="milestoneRing" style="--pct:99.2"><div class="ring-core"><span class="ring-eyebrow">PROGRESS</span><strong id="progressPercent">99.2%</strong><span class="ring-small">COMPLETE</span></div></div>
+        <div class="milestone-text"><div class="milestone-label"><span class="flicker-dot"></span> THE ULTIMATE TARGET</div><div class="goal-1000">1,000<span>.</span></div><p>One of the greatest goalscorers in history. Every strike gets Ronaldo closer to the extraordinary four-digit club.</p><div class="milestone-meta"><span><b id="milestoneCurrent">992</b> SCORED</span><span><b id="milestoneLeft">8</b> TO GO</span></div></div>
         <div class="milestone-decoration" aria-hidden="true">1000</div>
       </div>
     </section>
@@ -76,17 +97,17 @@
 
     <section class="goal-section page-wrap" id="goal-log">
       <div class="section-heading"><div><p class="section-kicker">THE FINISHING TOUCH</p><h2>GOAL CHRONICLES<span>.</span></h2></div><div class="section-counter">02 <span>/ 03</span></div></div>
-      <div class="goal-log-toolbar"><p>Latest scoring moments, from match events and verified historical examples.</p><div class="filters" aria-label="Filter goal log"><button type="button" class="filter-pill selected" data-filter="all" aria-pressed="true">ALL GOALS</button><button type="button" class="filter-pill" data-filter="club" aria-pressed="false">AL NASSR</button><button type="button" class="filter-pill" data-filter="national" aria-pressed="false">PORTUGAL</button></div></div>
+      <div class="goal-log-toolbar"><p>Manually recorded goals from reliable sources, with selected earlier examples.</p><div class="filters" aria-label="Filter goal log"><button type="button" class="filter-pill selected" data-filter="all" aria-pressed="true">ALL GOALS</button><button type="button" class="filter-pill" data-filter="club" aria-pressed="false">AL NASSR</button><button type="button" class="filter-pill" data-filter="national" aria-pressed="false">PORTUGAL</button></div></div>
       <div id="goalsContainer" class="goals-grid" aria-live="polite"><div class="empty-panel">Loading goals…</div></div>
       <div class="log-footnote" id="logFootnote">The historical cards are selected examples, not a complete archive.</div>
     </section>
 
     <section class="about-section page-wrap">
       <div class="about-left"><span class="section-kicker">BUILT FOR THE MOMENT</span><h2>DON'T MISS<br><em>THE NEXT SIUUU.</em></h2></div>
-      <div class="about-right"><p>This site starts from a dated, verified career-goal total and checks supported Al Nassr and Portugal matches for new Ronaldo goal events. Keep the website open to receive browser notifications when a new goal appears.</p><button type="button" class="primary-btn notify-cta" id="notifyCta">ENABLE GOAL ALERTS <span>↗</span></button><p class="fine-print">Browser alerts require your permission and an open tab. For notifications on other devices or when the website is closed, a separate push service is needed.</p></div>
+      <div class="about-right"><p>This fan project is updated manually after matches. The goal ledger is reviewed before each published update; it is not a live scoring feed.</p><a class="primary-btn notify-cta" href="#latest-highlight">WATCH THE LATEST GOAL <span>↗</span></a><p class="fine-print">The displayed tally follows the Saudi Pro League-aligned convention; an October 2026 goal is disputed by other data providers. See the goal ledger for source details.</p></div>
     </section>
   </main>
-  <footer class="site-footer"><div class="page-wrap footer-inner"><div><a class="brand" href="#top"><span class="brand-symbol">7</span><span>CR7<span class="brand-thin">TRACKER</span></span></a><p>An independent fan-made project. Not affiliated with Cristiano Ronaldo, Al Nassr, the Portugal national team, or API-Football.</p></div><div class="footer-right"><span>DATA: <a href="https://www.api-football.com/" rel="noopener" target="_blank">API-FOOTBALL ↗</a></span><span>SNAPSHOT: <a href="https://www.ronaldostats.app/" rel="noopener" target="_blank">RONALDO STATS ↗</a></span><small>© <span id="copyrightYear">2026</span> CR7 TRACKER</small></div></div></footer>
+  <footer class="site-footer"><div class="page-wrap footer-inner"><div><a class="brand" href="#top"><span class="brand-symbol">7</span><span>CR7<span class="brand-thin">TRACKER</span></span></a><p>An independent fan-made project. Independent fan-made project; not affiliated with Cristiano Ronaldo, Al Nassr, or the Portugal national team.</p></div><div class="footer-right"><span>DATA: <span>MANUALLY REVIEWED ↗</span></span><span>SOURCES: <a href="https://www.cr7counter.com/goals/team/al-nassr" rel="noopener" target="_blank">GOAL ARCHIVE ↗</a></span><small>© <span id="copyrightYear">2026</span> CR7 TRACKER</small></div></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
